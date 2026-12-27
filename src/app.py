@@ -23,8 +23,8 @@ app.include_router(order_router)
 def init():
     return {
         "status": "ok",
-        "message": "Welcome to Order API",
-        "service": "order",
+        "service": "shopivo-order-service",
+        "message": "Welcome to Shopivo Order API",
         "database": "Postgres SQL",
         "language": "Python",
         "framework": "FastAPI",
@@ -33,6 +33,6 @@ def init():
 @app.get("/health")
 def health():
     return {
-        "service": "order-service",
         "status": "ok",
+        "service": "shopivo-order-service",
     }

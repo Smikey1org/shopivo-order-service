@@ -1,4 +1,8 @@
-FROM python:3.12-slim AS builder
+
+# =========================================
+# BUILD STAGE
+# =========================================
+FROM python:3.15.3-slim-trixie AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -9,35 +13,41 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /build
 
-# Create an isolated virtual environment
 RUN python -m venv "$VIRTUAL_ENV"
 
 COPY requirements.txt .
 
-# Install dependencies into the virtual environment
-RUN pip install --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade \
+        pip \
+        "setuptools>=78.1.1" \
+        wheel \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
 
-    RUN pip install --no-cache-dir -r requirements.txt
 
-# pip is only needed during the build.
-RUN rm -rf \
-    "$VIRTUAL_ENV/lib/python3.12/site-packages/pip" \
-    "$VIRTUAL_ENV/lib/python3.12/site-packages/pip-"*.dist-info \
-    "$VIRTUAL_ENV/bin/pip" \
-    "$VIRTUAL_ENV/bin/pip3" \
-    "$VIRTUAL_ENV/bin/pip3.12"
-
-FROM python:3.12-slim AS runtime
+# =========================================
+# PRODUCTION STAGE
+# =========================================
+FROM python:3.15.3-slim-trixie AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     VIRTUAL_ENV=/opt/venv \
     PATH="/opt/venv/bin:$PATH"
 
+# Upgrade system Python packaging tools
+RUN python -m pip install --no-cache-dir --upgrade \
+    pip setuptools wheel
+
 WORKDIR /myapp
 
-# Create a dedicated non-root user
+# Upgrade OS packages
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
 RUN groupadd --system --gid 10001 app \
     && useradd --system \
        --uid 10001 \
@@ -46,14 +56,11 @@ RUN groupadd --system --gid 10001 app \
        --no-create-home \
        app
 
-# Copy only the runtime dependencies from builder
+# Copy Python dependencies
 COPY --from=builder /opt/venv /opt/venv
 
 # Copy application
 COPY --chown=app:app src/ ./src/
-
-# Make sure the application directory belongs to the app user
-RUN chown -R app:app /myapp
 
 USER 10001:10001
 

@@ -12,7 +12,7 @@ docker run -dit \
   -e DB_NAME=order \
   -e RABBITMQ_USER=guest \
   -e RABBITMQ_PASSWORD=guest \
-  -e RABBITMQ_HOST=localhost \
+  -e RABBITMQ_HOST=rabbitmq \
   -e RABBITMQ_PORT=5672 \
   -e AUTH_SERVICE_URL=http://shopivo-auth:5001 \
   -e PRODUCT_SERVICE_URL=http://shopivo-product:5002 \
@@ -20,3 +20,9 @@ docker run -dit \
   -p 5004:5004 \
   order-service:latest
 
+
+To run the project
+first create venv and activate it 
+pip install -r requirements.txt
+
+python -m uvicorn src.app:app --reload
