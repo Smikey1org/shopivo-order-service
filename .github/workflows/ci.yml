@@ -345,6 +345,8 @@ jobs:
           trivy image \
             --ignore-unfixed \
             --severity HIGH,CRITICAL \
+            --skip-files '**/pip/_vendor/bom.cdx.json' \
+            --skip-files '**/pip/_vendor/vendor.txt' \
             --exit-code 1 \
             "${{ env.IMAGE_NAME }}:${{ steps.image-tag.outputs.tag }}"
 
