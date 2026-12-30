@@ -1,0 +1,26 @@
+2026-12-29T12:04:24+11:00	DEBUG	Default config file "file_path=trivy.yaml" not found, using built in values
+2026-12-29T12:04:24+11:00	DEBUG	Cache dir	dir="/Users/smikey/Library/Caches/trivy"
+2026-12-29T12:04:24+11:00	DEBUG	Cache dir	dir="/Users/smikey/Library/Caches/trivy"
+2026-12-29T12:04:24+11:00	DEBUG	Parsed severities	severities=[HIGH CRITICAL]
+2026-12-29T12:04:24+11:00	DEBUG	Ignore statuses	statuses=[unknown not_affected affected under_investigation will_not_fix fix_deferred end_of_life]
+2026-12-29T12:04:24+11:00	DEBUG	DB update was skipped because the local DB is the latest
+2026-12-29T12:04:24+11:00	DEBUG	DB info	schema=2 updated_at=2026-12-28T19:13:12.21406638Z next_update=2026-12-29T19:13:12.21406611Z downloaded_at=2026-12-29T00:35:02.872381Z
+2026-12-29T12:04:24+11:00	DEBUG	[pkg] Package types	types=[os library]
+2026-12-29T12:04:24+11:00	DEBUG	[pkg] Package relationships	relationships=[unknown root workspace direct indirect]
+2026-12-29T12:04:24+11:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T12:04:24+11:00	DEBUG	[notification] Running version check and sending anonymous telemetry
+2026-12-29T12:04:24+11:00	DEBUG	Initializing scan cache...	type="fs"
+2026-12-29T12:04:24+11:00	DEBUG	Created process-specific temp directory	path="/var/folders/tt/qg98rs6d7yd0d7d034d41gnm0000gn/T/trivy-2659097515"
+2026-12-29T12:04:24+11:00	DEBUG	[image] Image found	image="smikey1/shopivo-order:v1.0.3" source="docker"
+2026-12-29T12:04:24+11:00	DEBUG	[image] Detected image ID	image_id="sha256:c0b03df8f2d70c41f45ee113dff95329426385415da39cb544a4489906c134ba"
+2026-12-29T12:04:24+11:00	DEBUG	[image] Detected diff ID	diff_ids=[sha256:5de7abcf0b931c66a9dd4d75fc69ae8b34866bcb2adf1e550e9a12a3bd156879 sha256:0e956ede07d41b78652348919b06c05950ecc15a9c716174136ba87fe0b5b963 sha256:9b9e1a4d97f1fa47e8e534b4ac1cbe01056d2b967a98d6537e1c78238ef22120 sha256:04217f5108b7f4cab2d7876828d9723d54cbcefaa64d262304bc954d4e0e6b37 sha256:c5a969d9816221c98375b650968324f391b14499e630bc59c9930242696dd867 sha256:9161b096257a1bd5075b402607dfdcf6f39f917ea78d0d6ecbda6fbadf0db899 sha256:ae5ca69f25e8de174fb2339ffc8c8486dea84b9511ca398a2823c1231c06ff8b sha256:391e1c61ff9ffa9d31f3458a3618738245297cbf7959cdb50968b9ddb16e6275]
+2026-12-29T12:04:24+11:00	DEBUG	[image] Detected base layers	diff_ids=[sha256:5de7abcf0b931c66a9dd4d75fc69ae8b34866bcb2adf1e550e9a12a3bd156879 sha256:0e956ede07d41b78652348919b06c05950ecc15a9c716174136ba87fe0b5b963 sha256:9b9e1a4d97f1fa47e8e534b4ac1cbe01056d2b967a98d6537e1c78238ef22120 sha256:04217f5108b7f4cab2d7876828d9723d54cbcefaa64d262304bc954d4e0e6b37]
+2026-12-29T12:04:24+11:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-29T12:04:24+11:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=88
+2026-12-29T12:04:24+11:00	INFO	Number of language-specific files	num=1
+2026-12-29T12:04:24+11:00	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-29T12:04:24+11:00	DEBUG	[python-pkg] Scanning packages for vulnerabilities	file_path=""
+2026-12-29T12:04:24+11:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-29T12:04:24+11:00	DEBUG	Specified ignore file does not exist	file=".trivyignore"
+2026-12-29T12:04:24+11:00	DEBUG	[vex] VEX filtering is disabled
+2026-12-29T12:04:24+11:00	DEBUG	Cleaning up temp directory	path="/var/folders/tt/qg98rs6d7yd0d7d034d41gnm0000gn/T/trivy-2659097515"

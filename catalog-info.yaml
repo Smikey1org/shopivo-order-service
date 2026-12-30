@@ -1,0 +1,20 @@
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shopivo-order-service
+  description: Order management microservice built with Python, FastAPI, PostgreSQL and RabbitMQ, integrating with Auth, Product and Cart services.
+  links:
+    - title: Order API
+      url: http://order.shopivo.online
+  annotations:
+    github.com/project-slug: Smikey1org/shopivo-order-service
+    backstage.io/techdocs-ref: dir:.
+spec:
+  # Allowed: service, website, library
+  type: service
+
+  owner: shopivo-order-team
+
+  # Allowed: experimental, production, deprecated
+  lifecycle: production

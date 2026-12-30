@@ -1,0 +1,20 @@
+site_name: Shopivo Order Service
+site_description: Technical documentation for Shopivo Order Microservice
+repo_url: https://github.com/Smikey1org/shopivo-order-service
+edit_uri: edit/main/docs/
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+      - Introduction: index.md
+      - Architecture: architecture.md
+
+  - Development:
+      - Local Development: development.md
+      - API Reference: api-reference.md
+
+  - Operations:
+      - Deployment: deployment.md
+      - Troubleshooting: troubleshooting.md
