@@ -8,13 +8,13 @@ plugins:
 
 nav:
   - Overview:
-      - Introduction: index.md
-      - Architecture: architecture.md
+      - Introduction: docs/index.md
+      - Architecture: docs/architecture.md
 
   - Development:
-      - Local Development: development.md
-      - API Reference: api-reference.md
+      - Local Development: docs/development.md
+      - API Reference: docs/api-reference.md
 
   - Operations:
-      - Deployment: deployment.md
-      - Troubleshooting: troubleshooting.md
+      - Deployment: docs/deployment.md
+      - Troubleshooting: docs/troubleshooting.md
